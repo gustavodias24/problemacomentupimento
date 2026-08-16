@@ -43,6 +43,22 @@
   </div>
 </section>
 
+<section class="section visual-section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">IMAGENS DO ATENDIMENTO</span><h2>Estrutura profissional para diferentes tipos de atendimento</h2></div>
+      <p>O site agora conta com imagens exclusivas criadas em IA para reforçar a apresentação visual do serviço.</p>
+    </div>
+    <div class="visual-grid">
+      {% for image in home_gallery %}
+      <figure class="visual-card">
+        <img src="{{ url_for('static', filename=image) }}" alt="Equipe {{ site_name }} em atendimento {{ loop.index }}" loading="lazy">
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section" id="servicos">
   <div class="container">
     <div class="section-head">
@@ -51,7 +67,8 @@
     </div>
     <div class="service-grid">
       {% for service in services %}
-      <a class="service-card" href="{{ url_for('service_page', slug=service.slug) }}">
+      <a class="service-card has-image" href="{{ url_for('service_page', slug=service.slug) }}">
+        <div class="service-thumb"><img src="{{ url_for('static', filename=service_card_images[service.slug]) }}" alt="{{ service.name }}" loading="lazy"></div>
         <span class="service-icon"><i class="fa-solid {{ service.icon }}"></i></span>
         <h3>{{ service.name }}</h3>
         <p>{{ service.short }}</p>
@@ -86,8 +103,8 @@
 
 <section class="section why-section">
   <div class="container why-grid">
-    <div class="why-visual">
-      <div class="pipe-visual"><i class="fa-solid fa-wrench"></i><i class="fa-solid fa-droplet"></i></div>
+    <div class="why-visual has-photo">
+      <img src="{{ url_for('static', filename=page_visuals['why']) }}" alt="Hidrojateamento e atendimento profissional" loading="lazy">
       <div class="why-note"><strong>Atendimento 24h</strong><span>Inclusive fins de semana e feriados</span></div>
     </div>
     <div class="why-copy">

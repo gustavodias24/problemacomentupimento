@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow light">REGIÕES ATENDIDAS</span><h1>Desentupidora no interior de São Paulo</h1><p>Selecione sua cidade ou bairro para abrir a página de atendimento correspondente.</p></div></section>
+<section class="page-hero with-visual">
+  <div class="container page-hero-grid">
+    <div><span class="eyebrow light">REGIÕES ATENDIDAS</span><h1>Desentupidora no interior de São Paulo</h1><p>Selecione sua cidade ou bairro para abrir a página de atendimento correspondente.</p></div>
+    <div class="page-hero-visual"><img src="{{ url_for('static', filename=page_visuals['cities']) }}" alt="Cidades atendidas" loading="lazy"></div>
+  </div>
+</section>
 <section class="section"><div class="container"><div class="city-toolbar"><label><i class="fa-solid fa-magnifying-glass"></i><input id="citySearch" type="search" placeholder="Buscar cidade ou bairro..."></label><span>{{ cities|length }} localidades</span></div><div class="city-grid" id="cityGrid">{% for city in cities %}<a class="city-card" data-city="{{ city.name|lower }}" href="/{{ city.slug }}/"><span><i class="fa-solid fa-location-dot"></i></span><strong>{{ city.name }}</strong><i class="fa-solid fa-arrow-right"></i></a>{% endfor %}</div></div></section>
 {% endblock %}
