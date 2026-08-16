@@ -43,22 +43,6 @@
   </div>
 </section>
 
-<section class="section visual-section">
-  <div class="container">
-    <div class="section-head">
-      <div><span class="eyebrow">IMAGENS DO ATENDIMENTO</span><h2>Estrutura profissional para diferentes tipos de atendimento</h2></div>
-      <p>O site agora conta com imagens exclusivas criadas em IA para reforçar a apresentação visual do serviço.</p>
-    </div>
-    <div class="visual-grid">
-      {% for image in home_gallery %}
-      <figure class="visual-card">
-        <img src="{{ url_for('static', filename=image) }}" alt="Equipe {{ site_name }} em atendimento {{ loop.index }}" loading="lazy">
-      </figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="section" id="servicos">
   <div class="container">
     <div class="section-head">
