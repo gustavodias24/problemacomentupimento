@@ -1,9 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, Response
 from urllib.parse import quote
 import os
-import unicodedata
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static", template_folder="templates")
 
 SITE_NAME = "Problema com Entupimento"
 DOMAIN = "problemacomentupimento.com.br"
@@ -61,6 +60,68 @@ CITIES = [{"slug": slug, "name": name} for slug, name in CITIES]
 CITY_MAP = {c["slug"]: c for c in CITIES}
 SERVICE_MAP = {s["slug"]: s for s in SERVICES}
 
+SERVICE_IMAGES = {
+    "desentupidora-de-pias": "img/ai/pia.webp",
+    "desentupidora-de-vasos": "img/ai/vaso.webp",
+    "desentupidora-de-ralos": "img/ai/ralo.webp",
+    "desentupidora-de-esgoto": "img/ai/esgoto.webp",
+    "desentupidora-de-caixa-de-gordura": "img/ai/caixa-gordura.webp",
+    "desentupidora-de-aguas-pluviais": "img/ai/outdoor-drain-service.webp",
+    "desentupidora-de-canos-em-geral": "img/ai/camera-inspection.webp",
+    "hidrojateamento-alta-pressao": "img/ai/hidrojateamento.webp",
+}
+SERVICE_CARD_IMAGES = {
+    "desentupidora-de-pias": "img/ai/pia-square.webp",
+    "desentupidora-de-vasos": "img/ai/vaso-square.webp",
+    "desentupidora-de-ralos": "img/ai/ralo-square.webp",
+    "desentupidora-de-esgoto": "img/ai/esgoto-square.webp",
+    "desentupidora-de-caixa-de-gordura": "img/ai/caixa-gordura-square.webp",
+    "desentupidora-de-aguas-pluviais": "img/ai/outdoor-drain-service-square.webp",
+    "desentupidora-de-canos-em-geral": "img/ai/camera-inspection-square.webp",
+    "hidrojateamento-alta-pressao": "img/ai/hidrojateamento-square.webp",
+}
+
+CITY_GALLERY = [
+    "img/ai/hero-24h.webp",
+    "img/ai/residencial.webp",
+    "img/ai/comercial.webp",
+    "img/ai/pia.webp",
+    "img/ai/vaso.webp",
+    "img/ai/ralo.webp",
+    "img/ai/esgoto.webp",
+    "img/ai/caixa-gordura.webp",
+    "img/ai/hidrojateamento.webp",
+    "img/ai/equipe-24h.webp",
+    "img/ai/sunset-arrival.webp",
+    "img/ai/bathroom-homeowner.webp",
+    "img/ai/camera-inspection.webp",
+    "img/ai/outdoor-drain-service.webp",
+    "img/ai/commercial-restroom.webp",
+    "img/ai/family-kitchen-service.webp",
+]
+HOME_GALLERY = [
+    "img/ai/hero-24h.webp",
+    "img/ai/pia.webp",
+    "img/ai/vaso.webp",
+    "img/ai/esgoto.webp",
+    "img/ai/hidrojateamento.webp",
+    "img/ai/sunset-arrival.webp",
+    "img/ai/bathroom-homeowner.webp",
+    "img/ai/camera-inspection.webp",
+    "img/ai/outdoor-drain-service.webp",
+    "img/ai/commercial-restroom.webp",
+    "img/ai/family-kitchen-service.webp",
+    "img/ai/pipe-cutaway.webp",
+]
+CITY_IMAGE_MAP = {c["slug"]: CITY_GALLERY[i % len(CITY_GALLERY)] for i, c in enumerate(CITIES)}
+PAGE_VISUALS = {
+    "hero": "img/ai/hero-24h.webp",
+    "services": "img/ai/commercial-restroom.webp",
+    "contact": "img/ai/sunset-arrival.webp",
+    "why": "img/ai/pipe-cutaway.webp",
+    "cities": "img/ai/outdoor-drain-service.webp",
+}
+
 SERVICE_DETAILS = {
     "desentupidora-de-pias": {
         "lead": "Pia com água parada, escoamento lento ou retorno? Atuamos na identificação e remoção da obstrução com técnica adequada ao tipo de tubulação.",
@@ -98,8 +159,20 @@ SERVICE_DETAILS = {
 
 @app.context_processor
 def inject_globals():
-    return dict(site_name=SITE_NAME, domain=DOMAIN, phone=PHONE_DISPLAY, whatsapp_number=WHATSAPP_NUMBER,
-                email=EMAIL, services=SERVICES, cities=CITIES)
+    return dict(
+        site_name=SITE_NAME,
+        domain=DOMAIN,
+        phone=PHONE_DISPLAY,
+        whatsapp_number=WHATSAPP_NUMBER,
+        email=EMAIL,
+        services=SERVICES,
+        cities=CITIES,
+        service_images=SERVICE_IMAGES,
+        service_card_images=SERVICE_CARD_IMAGES,
+        city_images=CITY_IMAGE_MAP,
+        home_gallery=HOME_GALLERY,
+        page_visuals=PAGE_VISUALS,
+    )
 
 @app.route("/")
 def home():
@@ -117,7 +190,6 @@ def service_page(slug):
     detail = SERVICE_DETAILS[slug]
     return render_template("service_detail.html", service=service, detail=detail, title=service["name"])
 
-# Compatibilidade com URLs no estilo do site de referência.
 @app.route("/<slug>/")
 def legacy_or_city(slug):
     if slug in CITY_MAP:
