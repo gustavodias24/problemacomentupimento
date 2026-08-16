@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow light">BLOG</span><h1>Dicas para prevenir e identificar entupimentos</h1><p>Conteúdo simples para ajudar você a agir antes que um problema pequeno se transforme em uma emergência.</p></div></section>
+<section class="section"><div class="container"><div class="blog-grid">{% for post in posts %}<article class="blog-card"><span class="blog-icon"><i class="fa-solid {{ post.icon }}"></i></span><span class="post-label">Dicas</span><h2>{{ post.title }}</h2><p>{{ post.excerpt }}</p><a href="{{ url_for('contact') }}">Tirar uma dúvida <i class="fa-solid fa-arrow-right"></i></a></article>{% endfor %}</div></div></section>
+{% endblock %}

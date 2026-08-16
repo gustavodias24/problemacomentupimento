@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustração abstrata de tubulações e água">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04182f"/>
+      <stop offset="0.55" stop-color="#063b68"/>
+      <stop offset="1" stop-color="#0879ad"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b4e96"/>
+      <stop offset="0.45" stop-color="#35c6f4"/>
+      <stop offset="1" stop-color="#1274bf"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="18" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1320" cy="170" r="340" fill="#08a8db" opacity=".10"/>
+  <circle cx="260" cy="760" r="420" fill="#21c9ff" opacity=".08"/>
+  <g opacity=".22" fill="none" stroke="#8ae8ff" stroke-width="2">
+    <path d="M0 160 C300 120, 460 260, 780 180 S1270 70,1600 180"/>
+    <path d="M0 670 C280 540, 530 700, 850 610 S1300 480,1600 590"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(820 160)">
+    <path d="M50 50h300v125h-95V140h-115v175H15v-265z" fill="url(#pipe)" opacity=".9"/>
+    <path d="M140 315v165h240v115H95a70 70 0 0 1-70-70V315z" fill="url(#pipe)" opacity=".95"/>
+    <rect x="350" y="95" width="135" height="125" rx="50" fill="#1676bd"/>
+    <circle cx="480" cy="430" r="95" fill="#35c6f4" opacity=".24"/>
+    <path d="M455 310c-70 90-95 140-95 190a95 95 0 0 0 190 0c0-50-25-100-95-190z" fill="#3ad9ff" opacity=".78"/>
+  </g>
+  <g fill="#71e7ff" opacity=".7">
+    <circle cx="1190" cy="110" r="10"/><circle cx="1245" cy="78" r="7"/><circle cx="1290" cy="132" r="13"/>
+    <circle cx="1120" cy="185" r="7"/><circle cx="1375" cy="240" r="9"/>
+  </g>
+</svg>

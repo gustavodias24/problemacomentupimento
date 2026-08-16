@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | {{ site_name }}</title>
+  <meta name="description" content="{{ title }}. Atendimento de desentupimento 24 horas para residências, comércios e condomínios. Fale com a equipe da {{ site_name }}.">
+  <link rel="canonical" href="https://{{ domain }}{{ request.path }}">
+  <meta name="theme-color" content="#063b68">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }} | {{ site_name }}">
+  <meta property="og:description" content="Atendimento 24h, orçamento rápido e serviços profissionais de desentupimento.">
+  <meta property="og:url" content="https://{{ domain }}{{ request.path }}">
+  <meta property="og:image" content="https://{{ domain }}{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Plumber",
+    "name":"{{ site_name }}",
+    "url":"https://{{ domain }}",
+    "telephone":"{{ phone }}",
+    "areaServed":"Interior de São Paulo",
+    "openingHours":"Mo-Su 00:00-23:59"
+  }
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><i class="fa-regular fa-clock"></i> Atendimento 24 horas</span>
+      <a href="tel:+5519995782860"><i class="fa-solid fa-phone"></i> {{ phone }}</a>
+      <a href="https://wa.me/{{ whatsapp_number }}?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento." target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ site_name }}" width="230" height="167"></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="{{ url_for('home') }}">Início</a>
+        <div class="nav-dropdown">
+          <a href="{{ url_for('services_index') }}">Desentupimento <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown-panel">
+            {% for service in services %}<a href="{{ url_for('service_page', slug=service.slug) }}">{{ service.name }}</a>{% endfor %}
+          </div>
+        </div>
+        <a href="{{ url_for('cities_index') }}">Cidades</a>
+        <a href="{{ url_for('blog') }}">Blog</a>
+        <a href="{{ url_for('contact') }}">Fale Conosco</a>
+        <a class="nav-cta" href="https://wa.me/{{ whatsapp_number }}?text=Ol%C3%A1%2C%20preciso%20de%20uma%20desentupidora." target="_blank">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <section class="urgent-band">
+    <div class="container urgent-grid">
+      <div>
+        <span class="eyebrow light">ATENDIMENTO RÁPIDO</span>
+        <h2>Problema com entupimento?</h2>
+        <p>Envie sua cidade, o tipo de problema e um telefone para contato. A solicitação segue direto para o WhatsApp.</p>
+      </div>
+      <form class="quote-form compact" action="{{ url_for('quote') }}" method="post">
+        <input name="nome" placeholder="Seu nome" required>
+        <input name="telefone" placeholder="Telefone" required>
+        <input name="cidade" placeholder="Cidade ou bairro" required>
+        <select name="servico" required>
+          <option value="">Escolha o serviço</option>
+          {% for service in services %}<option>{{ service.name }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-accent" type="submit"><i class="fa-brands fa-whatsapp"></i> Solicitar orçamento</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ site_name }}" width="210" height="152">
+        <p>Atendimento profissional para problemas de entupimento em residências, empresas e condomínios no interior de São Paulo.</p>
+      </div>
+      <div>
+        <h3>Links rápidos</h3>
+        <a href="{{ url_for('home') }}">Início</a>
+        <a href="{{ url_for('services_index') }}">Serviços</a>
+        <a href="{{ url_for('cities_index') }}">Cidades atendidas</a>
+        <a href="{{ url_for('blog') }}">Blog</a>
+        <a href="{{ url_for('contact') }}">Fale conosco</a>
+      </div>
+      <div>
+        <h3>Serviços</h3>
+        {% for service in services[:5] %}<a href="{{ url_for('service_page', slug=service.slug) }}">{{ service.name }}</a>{% endfor %}
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <a href="tel:+5519995782860"><i class="fa-solid fa-phone"></i> {{ phone }}</a>
+        <a href="https://wa.me/{{ whatsapp_number }}" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="mailto:{{ email }}"><i class="fa-regular fa-envelope"></i> {{ email }}</a>
+        <span><i class="fa-solid fa-location-dot"></i> Interior de São Paulo</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 {{ site_name }}. Todos os direitos reservados.</span>
+      <a href="{{ url_for('privacy') }}">Política de Privacidade</a>
+    </div>
+  </footer>
+
+  <style>
+    .whatsapp-float { animation: whatsappPulse 2.2s infinite; }
+    @keyframes whatsappPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.43); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+  </style>
+  <a href="https://wa.me/{{ whatsapp_number }}?text=Ol%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i><span>Fale conosco</span>
+  </a>
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

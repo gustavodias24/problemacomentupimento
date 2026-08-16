@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow light">SERVIÇOS</span><h1>Serviços de desentupimento</h1><p>Atendimento para residências, empresas e condomínios, com solução adequada ao tipo de obstrução.</p></div></section>
+<section class="section"><div class="container"><div class="service-grid">
+{% for service in services %}<a class="service-card" href="{{ url_for('service_page', slug=service.slug) }}"><span class="service-icon"><i class="fa-solid {{ service.icon }}"></i></span><h3>{{ service.name }}</h3><p>{{ service.short }}</p><span class="link-arrow">Saiba mais <i class="fa-solid fa-arrow-right"></i></span></a>{% endfor %}
+</div></div></section>
+{% endblock %}

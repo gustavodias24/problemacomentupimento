@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">DESENTUPIDORA 24 HORAS</span>
+      <h1>Entupiu? <span>Resolvemos seu problema já!</span></h1>
+      <p>Atendimento para pias, vasos, ralos, esgoto, caixas de gordura, tubulações e hidrojateamento em cidades do interior de São Paulo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="https://wa.me/{{ whatsapp_number }}?text=Ol%C3%A1%2C%20preciso%20de%20atendimento%20para%20um%20entupimento." target="_blank"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</a>
+        <a class="btn btn-outline" href="tel:+5519995782860"><i class="fa-solid fa-phone"></i> {{ phone }}</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>24h</strong><span>Atendimento todos os dias</span></div>
+        <div><strong>33</strong><span>Páginas locais de atendimento</span></div>
+        <div><strong>8</strong><span>Serviços especializados</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ site_name }}"></div>
+      <div class="emergency-badge"><i class="fa-solid fa-bolt"></i> Atendimento de urgência</div>
+      <h2>Solicite um orçamento</h2>
+      <form class="quote-form" action="{{ url_for('quote') }}" method="post">
+        <input name="nome" placeholder="Seu nome" required>
+        <input name="telefone" placeholder="Telefone / WhatsApp" required>
+        <input name="cidade" placeholder="Cidade ou bairro" required>
+        <select name="servico" required>
+          <option value="">Qual o problema?</option>
+          {% for service in services %}<option>{{ service.name }}</option>{% endfor %}
+        </select>
+        <textarea name="mensagem" rows="3" placeholder="Conte rapidamente o que aconteceu"></textarea>
+        <button class="btn btn-accent full" type="submit"><i class="fa-brands fa-whatsapp"></i> Enviar solicitação</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="container trust-grid">
+    <div><i class="fa-solid fa-truck-fast"></i><span><strong>Atendimento rápido</strong>Equipe preparada para urgências</span></div>
+    <div><i class="fa-solid fa-file-circle-check"></i><span><strong>Orçamento sem compromisso</strong>Explique o problema pelo WhatsApp</span></div>
+    <div><i class="fa-solid fa-shield-halved"></i><span><strong>Serviço profissional</strong>Equipamentos adequados ao serviço</span></div>
+  </div>
+</section>
+
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">SERVIÇOS DE DESENTUPIMENTO</span><h2>Soluções para os principais tipos de entupimento</h2></div>
+      <p>Do problema mais simples à limpeza de redes com alta pressão, você encontra uma página dedicada para cada serviço.</p>
+    </div>
+    <div class="service-grid">
+      {% for service in services %}
+      <a class="service-card" href="{{ url_for('service_page', slug=service.slug) }}">
+        <span class="service-icon"><i class="fa-solid {{ service.icon }}"></i></span>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.short }}</p>
+        <span class="link-arrow">Saiba mais <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section city-section" id="cidades">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">INTERIOR DE SÃO PAULO</span><h2>Atendimento com página própria para cada cidade</h2></div>
+      <p>Clique em qualquer cidade para abrir uma página exclusiva, com chamada de atendimento, serviços e formulário direcionado ao WhatsApp.</p>
+    </div>
+    <div class="city-toolbar">
+      <label><i class="fa-solid fa-magnifying-glass"></i><input id="citySearch" type="search" placeholder="Buscar cidade ou bairro..."></label>
+      <span>{{ cities|length }} localidades</span>
+    </div>
+    <div class="city-grid" id="cityGrid">
+      {% for city in cities %}
+      <a class="city-card" data-city="{{ city.name|lower }}" href="/{{ city.slug }}/">
+        <span><i class="fa-solid fa-location-dot"></i></span>
+        <strong>{{ city.name }}</strong>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section why-section">
+  <div class="container why-grid">
+    <div class="why-visual">
+      <div class="pipe-visual"><i class="fa-solid fa-wrench"></i><i class="fa-solid fa-droplet"></i></div>
+      <div class="why-note"><strong>Atendimento 24h</strong><span>Inclusive fins de semana e feriados</span></div>
+    </div>
+    <div class="why-copy">
+      <span class="eyebrow">POR QUE CHAMAR UM PROFISSIONAL?</span>
+      <h2>Evite improvisos que podem piorar a obstrução</h2>
+      <p>Produtos agressivos e tentativas sem diagnóstico podem danificar conexões, vedação e tubulações. Um atendimento técnico busca identificar a causa antes de escolher o procedimento.</p>
+      <div class="check-list">
+        <span><i class="fa-solid fa-check"></i> Avaliação do tipo de entupimento</span>
+        <span><i class="fa-solid fa-check"></i> Equipamentos adequados para cada rede</span>
+        <span><i class="fa-solid fa-check"></i> Técnicas não destrutivas sempre que possível</span>
+        <span><i class="fa-solid fa-check"></i> Orientação para reduzir recorrências</span>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('contact') }}">Falar com a equipe</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
