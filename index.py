@@ -6,8 +6,8 @@ app = Flask(__name__, static_folder="static", template_folder="templates")
 
 SITE_NAME = "Problema com Entupimento"
 DOMAIN = "problemacomentupimento.com.br"
-PHONE_DISPLAY = os.getenv("PHONE_DISPLAY", "(19) 99578-2860")
-WHATSAPP_NUMBER = os.getenv("WHATSAPP_NUMBER", "5519995782860")
+PHONE_DISPLAY = os.getenv("PHONE_DISPLAY", "(19) 99573-2860")
+WHATSAPP_NUMBER = os.getenv("WHATSAPP_NUMBER", "5519995732860")
 EMAIL = os.getenv("CONTACT_EMAIL", "contato@problemacomentupimento.com.br")
 
 SERVICES = [
